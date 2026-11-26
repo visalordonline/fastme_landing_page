@@ -3,6 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fastme connects customers with nearby skilled professionals, with AI-powered fault diagnosis, location-based discovery, booking, chat, tracking and SOS support.">
+    <script>
+        (() => {
+            const params = new URLSearchParams(window.location.search);
+            const isSharedContent = params.has('profile') || params.has('post');
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            if (isSharedContent && isAndroid) {
+                window.location.replace(
+                    'https://play.google.com/store/apps/details?id=com.fastme.app'
+                );
+            }
+        })();
+    </script>
     <title>Fastme - Connect with Trusted Local Professionals</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
@@ -242,7 +256,7 @@
         .comment { color: #6272A4; }
         .property { color: #8BE9FD; }
 
-        /* App Mockup Section */
+        /* App Video Section */
         .app-showcase {
             padding: 80px 0;
             background: var(--bg-light);
@@ -262,17 +276,21 @@
             }
         }
 
-        .app-mockup {
-            position: relative;
-            border-radius: 40px;
+        .app-video {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9 / 16;
+            margin: 0 auto;
+            border-radius: 28px;
             overflow: hidden;
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
-            border: 12px solid #111;
+            background: #111;
         }
 
-        .app-mockup img {
+        .app-video iframe {
             width: 100%;
-            display: block;
+            height: 100%;
+            border: 0;
         }
 
         /* Other sections */
@@ -419,6 +437,30 @@
             color: var(--primary-pink);
         }
 
+        .footer-socials {
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        .footer-socials h3 {
+            margin-bottom: 12px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+        }
+
+        .footer-social-links a {
+            color: #ccc;
+        }
+
+        .footer-social-links a:hover {
+            color: var(--primary-pink);
+        }
+
         .footer-bottom {
             border-top: 1px solid #333;
             padding: 30px 0;
@@ -467,6 +509,22 @@
 
         .nav-links a:hover {
             color: var(--primary-pink);
+        }
+
+        .nav-links a[aria-current="page"] {
+            position: relative;
+            color: var(--primary-pink);
+        }
+
+        .nav-links a[aria-current="page"]::after {
+            position: absolute;
+            right: 0;
+            bottom: -7px;
+            left: 0;
+            height: 2px;
+            background: var(--primary-pink);
+            border-radius: 999px;
+            content: "";
         }
 
         .nav-cta {
@@ -556,9 +614,10 @@
         <nav class="nav-inner" aria-label="Main navigation">
             <a class="brand" href="index.html" aria-label="Fastme home">fastme<span aria-hidden="true">.</span></a>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="index.html#services">Services</a></li>
                 <li><a href="about.html">About</a></li>
+                <li><a href="director.html#team">Team</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.fastme.app" target="_blank" rel="noopener noreferrer">Get Fastme</a></li>
             </ul>
@@ -570,7 +629,7 @@
         <div class="hero-content">
             <div class="badge">Your AI-powered service connector</div>
             <h1>Your service.<br><span class="gradient-text">Your location.</span><br>Your connection.</h1>
-            <p>Looking for a reliable local service—or ready to find more customers for your skills? Fastme brings customers and skilled professionals together, from plumbers and electricians to barbers, phone technicians and more.</p>
+            <p>Fastme connects you with skilled professionals nearby from electricians, plumbers and AC technicians to nurses, doctors, developers, phone repairers, painters, barbers and hairdressers. Find local help or let customers discover your skills.</p>
             
             <div class="cta-group">
                 <a href="https://play.google.com/store/apps/details?id=com.fastme.app" target="_blank" rel="noopener noreferrer" class="btn-playstore">
@@ -580,13 +639,13 @@
                         <strong>Google Play</strong>
                     </div>
                 </a>
-                <a href="https://apps.apple.com/app/fastme" target="_blank" rel="noopener noreferrer" class="btn-playstore" style="background: #555;">
+                <span class="btn-playstore" role="status" aria-label="Fastme for iPhone coming soon" style="background: #555; cursor: default;">
                     <i class="fab fa-apple icon-play"></i>
                     <div class="play-text">
-                        <span>DOWNLOAD ON</span>
+                        <span>COMING SOON</span>
                         <strong>App Store</strong>
                     </div>
-                </a>
+                </span>
                 <button onclick="document.getElementById('services').scrollIntoView({ behavior: 'smooth' })" class="btn-outline">Browse Services</button>
                 <a href="https://play.google.com/store/apps/details?id=com.fastme.app" target="_blank" rel="noopener noreferrer" class="btn-outline provider-link">Register as a provider</a>
             </div>
@@ -633,10 +692,16 @@
                     </div>
                 </div>
             </div>
-
-            <div class="app-mockup">
-                <img src="ui.jpeg" alt="A preview of the Fastme mobile app">
+            <div class="app-video">
+            <iframe
+                src="https://www.youtube.com/embed/xJsdkENV9QE?autoplay=1&mute=1&loop=1&playlist=xJsdkENV9QE&controls=1&modestbranding=1&rel=0&playsinline=1"
+                title="Fastme app video preview"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
             </div>
+            
         </div>
     </section>
 
@@ -648,11 +713,63 @@
                 <h2>Trusted Service Marketplace</h2>
             </div>
             <p style="max-width:800px; margin:0 auto; text-align:center; font-size:1.2rem; color:#444;">
-                Fastme is a location-aware service marketplace built to make it easier for people to find skilled local help—and for skilled workers to be discovered by nearby customers. Our goal is to make getting connected feel simpler, more direct and more useful for everyone.
+                Fastme is a smart, location-based service platform connecting customers with skilled professionals and service providers nearby approximately within 500 metres or their Local Government Area (LGA). Find the help you need or get discovered by customers around you.
+            </p>
+            <p style="max-width:800px; margin:20px auto 0; text-align:center; font-size:1.1rem; font-weight:700; color:var(--primary-pink);">
+                Your Skills. Your Location. Your Opportunities.
             </p>
             <p style="max-width:800px; margin:24px auto 0; text-align:center; font-size:1.05rem; color:#666;">
                 Fastme Software also creates digital products for businesses. <a href="fastme-software.html" style="color:var(--primary-pink); font-weight:700;">Explore our software services</a>.
             </p>
+        </div>
+    </section>
+
+    <!-- HOW FASTME HELPS -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">The Fastme experience</span>
+                <h2>Local services, connected in one place</h2>
+                <p>Discover nearby help, coordinate a booking and stay connected throughout the service.</p>
+            </div>
+            <div class="service-container">
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+                    <h3>AI-Powered Fault Diagnosis</h3>
+                    <p>Ask the AI about a problem or take or upload a picture of a faulty item. It can analyze what you share and suggest possible causes or solutions. If you want professional help, choose “Yes” when asked and Fastme can help connect you with an available provider nearby.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                    <h3>Nearby Service Connections</h3>
+                    <p>Find artisans and professionals approximately within 500 metres or your LGA. Local providers can also be discovered by customers around them and find opportunities to offer their services.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+                    <h3>Booking, Tracking and Chat</h3>
+                    <p>Book a provider through the app. Once a booking is confirmed, customers and providers can track each other’s location, call, chat in the app and stay updated on the request and job location making it easier to coordinate appointments.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                    <h3>Fastme Community</h3>
+                    <p>Share information, updates, experiences, questions and other relevant content on the post page. Connect with others and build a community around local services and everyday needs.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-bell" aria-hidden="true"></i></div>
+                    <h3>SOS Emergency Assistance</h3>
+                    <p>Activate the SOS feature to request help in an emergency. Fastme can send an emergency notification to designated security personnel or relevant authorities in your location to alert nearby responders.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                    <h3>Security and Privacy</h3>
+                    <p>Fastme aims to support a secure experience through location-based connections, communication between users and providers, booking and service tracking, SOS assistance, and attention to protecting user information and privacy.</p>
+                </article>
+            </div>
+            <div class="section-header" style="margin:60px auto 0; max-width:800px;">
+                <span class="section-badge">Our mission</span>
+                <h2>Turn skills into more opportunities</h2>
+                <p>We make it easier for people to find skilled professionals around them while helping artisans and service providers reach more customers and grow their businesses. With Fastme, professionals can turn their abilities into opportunities, and customers can find the services they need, right where they are.</p>
+                <p style="margin-top:20px; font-weight:700; color:var(--primary-pink);">FASTME   Turn Your Skills Into More Opportunities.</p>
+            </div>
         </div>
     </section>
 
@@ -689,7 +806,7 @@
             <div class="section-header">
                 <span class="section-badge">Our Solutions</span>
                 <h2>Services You Can Trust</h2>
-                <p>From home repairs to digital solutions — we've got you covered.</p>
+                <p>From home repairs to digital solutions   we've got you covered.</p>
             </div>
 
             <div class="service-container">
@@ -762,7 +879,7 @@
             <div class="section-header">
                 <span class="section-badge">Made for real everyday needs</span>
                 <h2>Connections that make life easier</h2>
-                <p>Illustrative user stories—not customer reviews. We’ll share verified testimonials as they become available.</p>
+                <p>Illustrative user stories not customer reviews. We’ll share verified testimonials as they become available.</p>
             </div>
             <div class="testimonial-grid">
                 <div class="testimonial-card">
@@ -819,6 +936,17 @@
                  <p>Explore our digital products and services.</p>
                  <p><a href="fastme-software.html">Discover Fastme Software</a></p>
              </div>
+        </div>
+
+        <div class="footer-socials">
+            <h3>Follow the Fastme App</h3>
+            <div class="footer-social-links">
+                <a href="https://www.facebook.com/share/1KkD2bAXdh/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://vm.tiktok.com/ZS9PqrbWduLXj-7h74t/" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://www.threads.com/@fastmeapp" target="_blank" rel="noopener noreferrer">Threads</a>
+                <a href="https://www.instagram.com/fastmeapp?hvrq=aGFtYzBjYzV0ZnVl" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://youtube.com/@fastmeapp?si=Ra-zi2G5k8e5nx7J" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
         </div>
 
         <div class="footer-bottom">
